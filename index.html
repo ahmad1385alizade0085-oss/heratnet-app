@@ -5,29 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087f5b">
 <title>هرات نت</title>
+<link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f2f7f4;color:#18352a;font-family:Tahoma,Arial,sans-serif}
 header{background:linear-gradient(135deg,#087f5b,#07533f);color:white;padding:28px 20px 35px;border-radius:0 0 28px 28px}
 .brand{font-size:25px;font-weight:bold}
 .slogan{font-size:12px;margin-top:9px;color:#d5f5e6}
-.wallet{background:white;color:#18352a;margin:-18px 16px 20px;padding:18px;border-radius:18px;box-shadow:0 5px 20px #00000012}
+.wallet,.panel{background:white;color:#18352a;margin:16px;padding:18px;border-radius:18px;box-shadow:0 5px 20px #00000012}
 .wallet small{color:#718579}
 .balance{font-size:23px;font-weight:bold;margin:10px 0}
-.actions{display:flex;gap:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
 button{border:0;border-radius:12px;padding:12px;font-family:inherit;font-size:13px;cursor:pointer}
 .primary{background:#087f5b;color:white;flex:1}
 .secondary{background:#e5f5ed;color:#087f5b;flex:1}
 h3{font-size:16px;margin:22px 18px 12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
-.item{background:white;border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 3px 12px #00000008}
+.item{background:white;border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 3px 12px #00000008;cursor:pointer}
 .emoji{font-size:27px}
 .item b{display:block;font-size:13px;margin-top:10px}
 .item small{color:#819187;font-size:10px;display:block;margin-top:6px}
 .points{margin:20px 16px;background:#e1f4e9;border-radius:16px;padding:17px;color:#087f5b}
 footer{text-align:center;color:#829187;font-size:11px;padding:25px}
+#message{font-size:13px;line-height:2;margin-top:12px}
+.order{border-top:1px solid #eee;padding:12px 0;font-size:12px;line-height:2}
+.hidden{display:none}
+a{color:#087f5b}
 </style>
-    <link rel="manifest" href="manifest.json">
+<script src="https://oauth.telegram.org/js/telegram-login.js"></script>
 </head>
 <body>
 <header>
@@ -35,47 +40,177 @@ footer{text-align:center;color:#829187;font-size:11px;padding:25px}
 <div class="slogan">تمام خدمات دیجیتال، یک‌جا در هرات نت</div>
 </header>
 
-<section class="wallet">
+<section class="panel" id="loginPanel">
+<b>ورود به حساب هرات نت</b>
+<p style="font-size:12px;color:#718579">برای مشاهده کیف پول و سفارش‌ها با حساب تلگرام وارد شوید.</p>
+<button class="primary" id="loginBtn" disabled>در حال آماده‌سازی ورود تلگرام...</button>
+<div id="message"></div>
+</section>
+
+<section class="wallet hidden" id="accountPanel">
 <small>کیف پول شما</small>
-<div class="balance">۰ تومان</div>
-<div class="actions">
-<button class="primary" onclick="alert('بخش شارژ کیف پول')">＋ شارژ کیف پول</button>
-<button class="secondary" onclick="alert('بخش تراکنش‌ها')">تراکنش‌ها</button>
+<div class="balance" id="wallet">۰ تومان</div>
+<div id="userName"></div>
+<div class="actions" style="margin-top:14px">
+<button class="primary" onclick="alert('برای شارژ کیف پول از ربات هرات نت استفاده کنید')">＋ شارژ کیف پول</button>
+<button class="secondary" onclick="loadOrders()">سفارش‌های من</button>
+<button class="secondary" onclick="logout()">خروج از حساب</button>
 </div>
 </section>
 
 <h3>خدمات هرات نت</h3>
 <section class="grid">
-<div class="item" onclick="alert('خرید شارژ سیم‌کارت')">
-<div class="emoji">📱</div><b>خرید شارژ</b><small>شارژ مستقیم سیم‌کارت</small>
-</div>
-<div class="item" onclick="alert('بسته‌های اینترنت')">
-<div class="emoji">🌐</div><b>بسته اینترنت</b><small>اپراتورهای افغانستان</small>
-</div>
-<div class="item" onclick="alert('خدمات بازی')">
-<div class="emoji">🎮</div><b>خدمات بازی</b><small>بازی‌های آنلاین</small>
-</div>
-<div class="item" onclick="alert('خدمات دیجیتال')">
-<div class="emoji">💻</div><b>خدمات دیجیتال</b><small>خدمات آنلاین</small>
-</div>
-<div class="item" onclick="alert('پیگیری سفارش')">
-<div class="emoji">📦</div><b>پیگیری سفارش</b><small>وضعیت خریدهای شما</small>
-</div>
-<div class="item" onclick="alert('پشتیبانی هرات نت')">
-<div class="emoji">🎧</div><b>پشتیبانی</b><small>ارتباط با پشتیبانی</small>
-</div>
+<div class="item" onclick="alert('خرید شارژ سیم‌کارت')"><div class="emoji">📱</div><b>خرید شارژ</b><small>شارژ مستقیم سیم‌کارت</small></div>
+<div class="item" onclick="alert('بسته‌های اینترنت')"><div class="emoji">🌐</div><b>بسته اینترنت</b><small>اپراتورهای افغانستان</small></div>
+<div class="item" onclick="alert('خدمات بازی')"><div class="emoji">🎮</div><b>خدمات بازی</b><small>بازی‌های آنلاین</small></div>
+<div class="item" onclick="alert('خدمات دیجیتال')"><div class="emoji">💻</div><b>خدمات دیجیتال</b><small>خدمات آنلاین</small></div>
+<div class="item" onclick="loadOrders()"><div class="emoji">📦</div><b>پیگیری سفارش</b><small>وضعیت خریدهای شما</small></div>
+<div class="item" onclick="location.href='https://t.me/Alizade323'"><div class="emoji">🎧</div><b>پشتیبانی</b><small>ارتباط با پشتیبانی</small></div>
 </section>
 
 <div class="points">
 <b>⭐ امتیازهای من</b>
-<p>امتیازهای خود را مشاهده و به اعتبار کیف پول تبدیل کنید.</p>
+<div id="pointsValue">پس از ورود نمایش داده می‌شود.</div>
 </div>
 
+<section class="panel hidden" id="ordersPanel">
+<b>📦 سفارش‌های من</b>
+<div id="ordersList"></div>
+</section>
+
 <footer>Herat Net © تمام حقوق محفوظ است</footer>
+
 <script>
-if ("serviceWorker" in navigator) {
+const API = "https://subscribers-stephen-incidence-obj.trycloudflare.com";
+const CLIENT_ID = 9003794303;
+let loginReady = false;
+
+const message = document.getElementById("message");
+const loginBtn = document.getElementById("loginBtn");
+
+function say(text){
+  message.textContent = text;
+}
+
+async function api(path, options={}){
+  const response = await fetch(API + path, {
+    ...options,
+    credentials: "include",
+    headers: {"Content-Type":"application/json", ...(options.headers || {})}
+  });
+  const data = await response.json();
+  if(!response.ok) throw new Error(data.error || "ارتباط با سرور ناموفق بود");
+  return data;
+}
+
+async function prepareLogin(){
+  try{
+    const data = await api("/api/auth/nonce");
+    Telegram.Login.init({
+      client_id: CLIENT_ID,
+      scope: ["profile"],
+      lang: "fa",
+      nonce: data.nonce
+    }, async result => {
+      if(!result || result.error){
+        say("ورود تلگرام انجام نشد. دوباره تلاش کنید.");
+        return;
+      }
+      if(!result.id_token){
+        say("توکن ورود از تلگرام دریافت نشد.");
+        return;
+      }
+      try{
+        await api("/api/auth/telegram", {
+          method:"POST",
+          body:JSON.stringify({id_token:result.id_token})
+        });
+        say("ورود موفق بود ✅");
+        await loadAccount();
+      }catch(error){
+        say(error.message);
+        if(error.message.includes("عضو کانال")){
+          say("ابتدا عضو کانال رسمی شوید: ");
+          const link=document.createElement("a");
+          link.href="https://t.me/KhorasanMarket1_Herat";
+          link.textContent="عضویت در کانال هرات نت";
+          link.target="_blank";
+          message.appendChild(link);
+        }
+        if(error.message.includes("ثبت نشده")){
+          const link=document.createElement("a");
+          link.href="https://t.me/AlizadehServicesBot";
+          link.textContent="ورود به ربات و ثبت‌نام";
+          link.target="_blank";
+          message.appendChild(document.createElement("br"));
+          message.appendChild(link);
+        }
+      }
+    });
+    loginReady = true;
+    loginBtn.disabled = false;
+    loginBtn.textContent = "ورود با تلگرام";
+  }catch(error){
+    say("اتصال به سرور برقرار نشد: " + error.message);
+  }
+}
+
+loginBtn.addEventListener("click", () => {
+  if(loginReady) Telegram.Login.open();
+});
+
+async function loadAccount(){
+  try{
+    const user = await api("/api/me");
+    document.getElementById("loginPanel").classList.add("hidden");
+    document.getElementById("accountPanel").classList.remove("hidden");
+    document.getElementById("wallet").textContent =
+      Number(user.wallet || 0).toLocaleString("fa-IR") + " تومان";
+    document.getElementById("pointsValue").textContent =
+      Number(user.points || 0).toLocaleString("fa-IR") + " امتیاز";
+    document.getElementById("userName").textContent = user.name || "";
+    await loadOrders();
+  }catch(error){
+    say(error.message);
+  }
+}
+
+async function loadOrders(){
+  try{
+    const data = await api("/api/orders");
+    const panel = document.getElementById("ordersPanel");
+    const list = document.getElementById("ordersList");
+    panel.classList.remove("hidden");
+    list.innerHTML = "";
+    if(!data.orders.length){
+      list.textContent = "هنوز سفارشی ثبت نشده است.";
+      return;
+    }
+    data.orders.forEach(order => {
+      const div = document.createElement("div");
+      div.className = "order";
+      div.textContent = "سفارش #" + order.id + " | " +
+        order.service + " | وضعیت: " + order.status +
+        (order.tracking_code ? " | کد پیگیری: " + order.tracking_code : "");
+      list.appendChild(div);
+    });
+  }catch(error){
+    say(error.message);
+  }
+}
+
+async function logout(){
+  try{
+    await api("/api/logout",{method:"POST",body:"{}"});
+    location.reload();
+  }catch(error){say(error.message);}
+}
+
+if("serviceWorker" in navigator){
   navigator.serviceWorker.register("./sw.js");
 }
+
+prepareLogin();
 </script>
 </body>
 </html>
