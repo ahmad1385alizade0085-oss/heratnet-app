@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087f5b">
+<title>هرات نت</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7f4;color:#18352a;font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#087f5b,#07533f);color:white;padding:28px 20px 35px;border-radius:0 0 28px 28px}
+.brand{font-size:25px;font-weight:bold}
+.slogan{font-size:12px;margin-top:9px;color:#d5f5e6}
+.wallet{background:white;color:#18352a;margin:-18px 16px 20px;padding:18px;border-radius:18px;box-shadow:0 5px 20px #00000012}
+.wallet small{color:#718579}
+.balance{font-size:23px;font-weight:bold;margin:10px 0}
+.actions{display:flex;gap:10px}
+button{border:0;border-radius:12px;padding:12px;font-family:inherit;font-size:13px;cursor:pointer}
+.primary{background:#087f5b;color:white;flex:1}
+.secondary{background:#e5f5ed;color:#087f5b;flex:1}
+h3{font-size:16px;margin:22px 18px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.item{background:white;border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 3px 12px #00000008}
+.emoji{font-size:27px}
+.item b{display:block;font-size:13px;margin-top:10px}
+.item small{color:#819187;font-size:10px;display:block;margin-top:6px}
+.points{margin:20px 16px;background:#e1f4e9;border-radius:16px;padding:17px;color:#087f5b}
+footer{text-align:center;color:#829187;font-size:11px;padding:25px}
+</style>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<header>
+<div class="brand">🌿 هرات نت</div>
+<div class="slogan">تمام خدمات دیجیتال، یک‌جا در هرات نت</div>
+</header>
+
+<section class="wallet">
+<small>کیف پول شما</small>
+<div class="balance">۰ تومان</div>
+<div class="actions">
+<button class="primary" onclick="alert('بخش شارژ کیف پول')">＋ شارژ کیف پول</button>
+<button class="secondary" onclick="alert('بخش تراکنش‌ها')">تراکنش‌ها</button>
+</div>
+</section>
+
+<h3>خدمات هرات نت</h3>
+<section class="grid">
+<div class="item" onclick="alert('خرید شارژ سیم‌کارت')">
+<div class="emoji">📱</div><b>خرید شارژ</b><small>شارژ مستقیم سیم‌کارت</small>
+</div>
+<div class="item" onclick="alert('بسته‌های اینترنت')">
+<div class="emoji">🌐</div><b>بسته اینترنت</b><small>اپراتورهای افغانستان</small>
+</div>
+<div class="item" onclick="alert('خدمات بازی')">
+<div class="emoji">🎮</div><b>خدمات بازی</b><small>بازی‌های آنلاین</small>
+</div>
+<div class="item" onclick="alert('خدمات دیجیتال')">
+<div class="emoji">💻</div><b>خدمات دیجیتال</b><small>خدمات آنلاین</small>
+</div>
+<div class="item" onclick="alert('پیگیری سفارش')">
+<div class="emoji">📦</div><b>پیگیری سفارش</b><small>وضعیت خریدهای شما</small>
+</div>
+<div class="item" onclick="alert('پشتیبانی هرات نت')">
+<div class="emoji">🎧</div><b>پشتیبانی</b><small>ارتباط با پشتیبانی</small>
+</div>
+</section>
+
+<div class="points">
+<b>⭐ امتیازهای من</b>
+<p>امتیازهای خود را مشاهده و به اعتبار کیف پول تبدیل کنید.</p>
+</div>
+
+<footer>Herat Net © تمام حقوق محفوظ است</footer>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
+</script>
+</body>
+</html>

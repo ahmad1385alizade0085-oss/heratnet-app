@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="110" fill="#087f5b"/>
+<path d="M256 390C130 330 145 190 256 105C367 190 382 330 256 390Z" fill="#ffffff"/>
+<path d="M256 365V155M256 270L195 210M256 300L320 230" stroke="#087f5b" stroke-width="18" fill="none" stroke-linecap="round"/>
+<text x="256" y="455" font-size="48" text-anchor="middle" fill="white" font-family="Arial">HERAT NET</text>
+</svg>
